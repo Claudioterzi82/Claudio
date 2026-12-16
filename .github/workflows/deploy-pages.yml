@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Nei fork senza Pages evita il caricamento automatico del sito.
+    if: github.event.repository.has_pages == true || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
